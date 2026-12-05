@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manglish Early-Warning Shield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Manglish Early-Warning Shield</h1>
+      <p>Prototype for identifying potentially harmful language in English–Malayalam (Manglish) text.</p>
+      <nav><a href="{{ url_for('index') }}">Analyse</a><a href="{{ url_for('about') }}">About & safety</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h2>Analyse a message</h2>
+      <p class="muted">Paste a message you have permission to analyse. Avoid entering names, phone numbers or other personal details.</p>
+      <form method="post">
+        <label for="message">Message text</label>
+        <textarea id="message" name="message" maxlength="2000" required
+          placeholder="Type or paste a Manglish / English message here...">{{ original_text }}</textarea>
+        <div class="row">
+          <small>Maximum 2,000 characters</small>
+          <button type="submit">Analyse message</button>
+        </div>
+      </form>
+    </section>
+
+    {% if result %}
+      {% if result.error %}
+        <section class="result error"><h2>Unable to analyse</h2><p>{{ result.error }}</p></section>
+      {% else %}
+        <section class="result {{ result.css }}">
+          <p class="eyebrow">Prototype classification: {{ result.label.replace('_', ' ') }}</p>
+          <h2>{{ result.title }}</h2>
+          <p>{{ result.message }}</p>
+          <h3>Suggested next step</h3>
+          <p>{{ result.guidance }}</p>
+        </section>
+      {% endif %}
+    {% endif %}
+
+    <section class="notice">
+      <strong>Important:</strong> This is a student demonstration, not a clinical or emergency tool.
+      It can make mistakes, miss context, and misclassify Manglish spelling variations.
+      A prediction must never be treated as a diagnosis or proof of risk.
+    </section>
+  </main>
+  <footer><div class="wrap">B.Tech mini-project prototype · Text is processed locally by this demo app and is not saved.</div></footer>
+</body>
+</html>

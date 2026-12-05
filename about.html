@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - Manglish Early-Warning Shield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>About this project</h1><nav><a href="{{ url_for('index') }}">Analyse</a><a href="{{ url_for('about') }}">About & safety</a></nav></div></header>
+<main class="wrap">
+  <section class="panel">
+    <h2>What it does</h2>
+    <p>This prototype uses a TF-IDF text representation and Logistic Regression classifier to assign one of four text labels: normal, cyberbullying, emotional distress, or urgent support signal.</p>
+    <h2>Limitations</h2>
+    <ul>
+      <li>The included dataset is synthetic and only demonstrates the software pipeline.</li>
+      <li>It is not sufficiently accurate or validated for real-world monitoring or intervention.</li>
+      <li>Manglish spelling, sarcasm, context, dialect and short messages can cause errors.</li>
+      <li>It does not diagnose mental-health conditions or determine whether a person is safe.</li>
+    </ul>
+    <h2>Responsible use</h2>
+    <p>Use only consented, de-identified data. Do not scrape private chats or secretly monitor accounts. Do not publicly expose flagged messages or user identities. Any real safeguarding response must involve a trained, responsible human and a clear privacy policy.</p>
+    <p>If you are worried about yourself or another person, contact a trusted adult or qualified professional. If there may be immediate danger, seek local emergency help now.</p>
+  </section>
+</main>
+<footer><div class="wrap">Educational prototype only.</div></footer>
+</body>
+</html>
